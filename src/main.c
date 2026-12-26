@@ -74,7 +74,8 @@ int main(int argc, char *argv[])
   ecode = back.begin(&back, stdout);
   FATAL_IF_ERROR(ecode, "Backend preamble generation");
 
-  tokeniser t = {.file = f};
+  tokeniser t;
+  tokeniser_init_stream_input(&t, f);
 
   while (1)
   {

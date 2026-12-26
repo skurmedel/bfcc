@@ -44,10 +44,24 @@ typedef enum token_t
   token_eof
 } token;
 
+// FIXME: the contract for the return value is not great.
+/*
+    Represents a reader function used by the tokeniser.
+
+    Puts the read character into c. On EOF, c should be set to EOF.
+
+    It should return a ferror compatible error code. End of input is marked with
+    an EOF.
+*/
+typedef int (*tokeniser_read_char_func)(int *c, void *userdata);
+
 typedef struct tokeniser_t
 {
-  FILE *file;
+  tokeniser_read_char_func reader;
+  void *userdata;
 } tokeniser;
+
+void tokeniser_init_stream_input(tokeniser *, FILE *f);
 
 /*
     Reads the next token.

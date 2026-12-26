@@ -24,25 +24,32 @@
 
 #include "tokeniser.h"
 #include "stdlib.h"
+#include <assert.h>
+#include <stdio.h>
 
 int tokeniser_next(tokeniser *t, token *tok)
 {
-  FILE *f = t->file;
+  tokeniser_read_char_func reader = t->reader;
+  void *userdata = t->userdata;
+
   int err;
   token res;
 
   while (1)
   {
-    int c = fgetc(f);
-    err = ferror(f);
+    int c;
+    err = reader(&c, userdata);
 
-    if (err != 0)
-      goto error;
-
-    if (feof(f))
+    // TODO: the reader interface is pretty weird.
+    if (c == EOF)
     {
       res = token_eof;
       goto success;
+    }
+
+    if (err != 0)
+    {
+      goto error;
     }
 
     switch ((char)c)
@@ -82,6 +89,22 @@ success:
 
 error:
   return err;
+}
+
+static int fgetc_wrapper(int *c, void *userdata)
+{
+  FILE *f = (FILE *)userdata;
+  *c = fgetc(f);
+  return ferror(f);
+}
+
+void tokeniser_init_stream_input(tokeniser *t, FILE *f)
+{
+  assert(t != NULL);
+  assert(f != NULL);
+
+  t->reader = fgetc_wrapper;
+  t->userdata = f;
 }
 
 static struct token_name_mapping
