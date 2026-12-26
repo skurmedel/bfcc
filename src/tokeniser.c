@@ -25,30 +25,9 @@
 #include "tokeniser.h"
 #include "stdlib.h"
 
-typedef struct tokeniser_t
-{
-  FILE *f;
-} tokeniser;
-
-tokeniser *tokeniser_setup(FILE *f)
-{
-  tokeniser *t = malloc(sizeof(tokeniser));
-
-  if (!f)
-    return NULL;
-
-  t->f = f;
-  return t;
-}
-
-void tokeniser_free(tokeniser *t)
-{
-  free(t);
-}
-
 int tokeniser_next(tokeniser *t, token *tok)
 {
-  FILE *f = t->f;
+  FILE *f = t->file;
   int err;
   token res;
 

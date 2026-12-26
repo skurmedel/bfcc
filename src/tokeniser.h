@@ -31,8 +31,6 @@
 #define NULL 0
 #endif
 
-typedef struct tokeniser_t tokeniser;
-
 typedef enum token_t
 {
   token_incr_ptr,
@@ -46,13 +44,10 @@ typedef enum token_t
   token_eof
 } token;
 
-/*
-    Creates a new tokeniser.
-
-    This method returns NULL on memory allocation errors.
-*/
-tokeniser *tokeniser_setup(FILE *);
-void tokeniser_free(tokeniser *);
+typedef struct tokeniser_t
+{
+  FILE *file;
+} tokeniser;
 
 /*
     Reads the next token.

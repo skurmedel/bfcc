@@ -74,13 +74,12 @@ int main(int argc, char *argv[])
   ecode = back.begin(&back, stdout);
   FATAL_IF_ERROR(ecode, "Backend preamble generation");
 
-  tokeniser *t = tokeniser_setup(f);
-  CHECK_ALLOCATION(t, "Tokeniser setup");
+  tokeniser t = {.file = f};
 
   while (1)
   {
     token tok;
-    int error = tokeniser_next(t, &tok);
+    int error = tokeniser_next(&t, &tok);
 
     if (IS_ERROR(error))
     {
