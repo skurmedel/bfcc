@@ -49,8 +49,7 @@ Run `make`, note that MSys or a Linux environment is needed for this Makefile.
 
 It can be compiled manually in any case, just compile and link the files together.
 
-Dependencies
-============
+### Dependencies
 
 A (mostly) C99 compiler.
 
