@@ -3,10 +3,10 @@ SOURCES=$(wildcard $(SRC_DIR)*.c)
 OBJECTS=$(patsubst %.c, %.o, $(SOURCES))
 bfcc=bin/bfcc
 
-SOURCES+=lib/parg/parg.c
+SOURCES+=lib/parg-1.0.3/parg.c
 
 CC=gcc
-CFLAGS=-O2 -DNDEBUG -fomit-frame-pointer -Ilib/parg/
+CFLAGS=-O2 -DNDEBUG -fomit-frame-pointer -Ilib/parg-1.0.3/
 
 all: setup $(bfcc)
 
