@@ -1,9 +1,10 @@
 #include "tokeniser.h"
 #include "unity.h"
+#include <assert.h>
 #include <stdio.h>
 #include <string.h>
 
-char const *input = "+-[],.<>";
+char const *input = "";
 
 struct tokeniser_reader_impl_state
 {
@@ -58,6 +59,8 @@ void test_tokeniser_next(void)
   input = "><+-.,[]";
   token tokens[] = {token_incr_ptr, token_decr_ptr, token_incr,      token_decr, token_output,
                     token_input,    token_jump_fwd, token_jump_back, token_eof};
+  assert(sizeof tokens == strlen(input));
+
   TOKENISER_SETUP(t, rstate);
   token tok;
 
