@@ -24,6 +24,7 @@
 
 #ifndef TOKENISER_H
 #define TOKENISER_H
+#pragma once
 
 #include <stdio.h>
 

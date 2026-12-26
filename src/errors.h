@@ -24,6 +24,7 @@
 
 #ifndef ERRORS_H
 #define ERRORS_H
+#pragma once
 
 #define ERROR_MEMORY_ALLOC -1
 #define ERROR_FILE_NOT_FOUND -2

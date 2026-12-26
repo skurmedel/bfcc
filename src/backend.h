@@ -1,5 +1,6 @@
 #ifndef BACKEND_H
 #define BACKEND_H
+#pragma once
 
 #include <stdio.h>
 

@@ -24,6 +24,7 @@
 
 #ifndef ARGUMENTS_H
 #define ARGUMENTS_H
+#pragma once
 
 #include "errors.h"
 
