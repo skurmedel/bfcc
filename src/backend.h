@@ -4,46 +4,11 @@
 
 #include <stdio.h>
 
+#include "ir.h"
 #include "tokeniser.h"
 
 #define BFCC_DEFAULT_BUFFERSIZE (32 * 1024)
 #define BFCC_C99_OUTPUT stdout
-
-// Todo: This doesn't support state, we really want that in the future.
-typedef struct backend_t
-{
-  /*
-      An implementation specific piece of data that can hold settings,
-      state, and what not.
-  */
-  void *state;
-
-  /*
-      Initializes the output stream with whatever data
-      is needed.
-
-      Does not need to be thread safe.
-
-      Should return 0 on success.
-  */
-  int (*begin)(struct backend_t *me, FILE *output);
-  /*
-      Emits the necessary opcodes for the token t.
-
-      Does not need to be thread safe.
-
-      Should return 0 on success.
-  */
-  int (*emit)(struct backend_t *me, FILE *output, token t);
-  /*
-      Called after all the tokens have been emitted.
-
-      Does not need to be thread safe.
-
-      Should return 0 on success.
-  */
-  int (*end)(struct backend_t *me, FILE *output);
-} backend;
 
 /*
     A structure that holds various options for the C99 backend.
@@ -58,11 +23,42 @@ typedef struct c99_options_t
 */
 extern void c99_options_default(c99_options *);
 
+typedef struct backend_t
+{
+  enum
+  {
+    backend_c99 = 0,
+  } type;
+  union {
+    c99_options c99;
+  } options;
+} backend;
+
+typedef struct
+{
+  instruction *first;
+  size_t count;
+} instruction_span;
+
 /*
-    Creates a backend that generates C99 code and writes it to the
-    output "executable". The C code can	then be compiled by, for
-    example GCC and executed.
+    Initializes the output stream with whatever data is needed.
+
+    Should return 0 on success.
 */
-extern backend create_c99_backend(c99_options *);
+extern int backend_begin(backend *, FILE *);
+
+/*
+    Called after all the tokens have been emitted.
+
+    Should return 0 on success.
+*/
+extern int backend_end(backend *, FILE *);
+
+/*
+    Emits the necessary opcodes for the given instructions.
+
+    Should return 0 on success.
+*/
+extern int backend_emit(backend *, FILE *, instruction_span);
 
 #endif

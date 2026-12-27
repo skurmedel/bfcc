@@ -1,29 +1,47 @@
 #include "backend.h"
 #include <assert.h>
 
-int C99_begin(backend *me, FILE *output);
-int C99_emit(backend *me, FILE *output, token t);
-int C99_end(backend *me, FILE *output);
+static int C99_begin(backend *me, FILE *output);
+static int C99_emit(backend *me, FILE *output, token t);
+static int C99_end(backend *me, FILE *output);
 
 #define C99_PTR_NAME "p"
 #define C99_STORAGE_NAME "storage"
 
 extern void c99_options_default(c99_options *opts)
 {
+  assert(opts != NULL);
   opts->buffer_size = BFCC_DEFAULT_BUFFERSIZE;
 }
 
-backend create_c99_backend(c99_options *opts)
+int backend_begin(backend *me, FILE *out)
 {
-  assert(opts != 0);
+  return 123;
+}
 
-  backend b = {opts, &C99_begin, &C99_emit, &C99_end};
-  return b;
+/*
+    Called after all the tokens have been emitted.
+
+    Should return 0 on success.
+*/
+int backend_end(backend *me, FILE *out)
+{
+  return 123;
+}
+
+/*
+    Emits the necessary opcodes for the given instructions.
+
+    Should return 0 on success.
+*/
+int backend_emit(backend *me, FILE *out, instruction_span span)
+{
+  return 123;
 }
 
 int C99_begin(backend *me, FILE *output)
 {
-  c99_options *opts = (c99_options *)me->state;
+  c99_options *opts = &me->options.c99;
 
   fputs("#include <stdio.h>\n", output);
   fputs("#include <stdlib.h>\n", output);

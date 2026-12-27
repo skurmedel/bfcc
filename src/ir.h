@@ -24,7 +24,6 @@
 
 #ifndef IR_H
 #define IR_H
-#include <cstdint>
 #pragma once
 
 #include <stdint.h>
